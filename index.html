@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .background-jumbotron {
+            background-image: url("assets/img/");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 70vh;
+            box-shadow: inset 0 0 0 1000px rgba(1, 168, 93, 0.811);
+        }
+
+        .bg-coklat {
+            color: rgba(67, 181, 76, 0.682);
+        }
+
+        /* ===== ANIMASI GLOBAL ===== */
+        * {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ===== CARD PRODUK ===== */
+        #produk .card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: scale(1);
+            position: relative;
+        }
+
+        /* efek popup saat hover */
+        #produk .card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            z-index: 10;
+        }
+
+        /* ===== GAMBAR PRODUK ===== */
+        #produk .card img {
+            height: 260px;
+            object-fit: cover;
+            transform: scale(1);
+        }
+
+        /* zoom gambar */
+        #produk .card:hover img {
+            transform: scale(1.15);
+        }
+
+        /* ===== CARD BODY ===== */
+        #produk .card-body {
+            background: #ffffff;
+            padding: 20px;
+        }
+
+        /* animasi teks naik */
+        #produk .card:hover .card-body {
+            transform: translateY(-10px);
+        }
+
+        /* ===== FOOTER (TOMBOL CART) ===== */
+        #produk .card-footer {
+            border: none;
+            text-align: center;
+            padding: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* footer muncul */
+        #produk .card:hover .card-footer {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TOMBOL ===== */
+        #produk .btn-success {
+            border-radius: 50%;
+            padding: 12px 15px;
+            font-size: 18px;
+        }
+
+        /* animasi tombol */
+        #produk .btn-success:hover {
+            background-color: #0f5132;
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* ===== EFEK MASUK SAAT SCROLL (opsional) ===== */
+        #produk .col-md-4 {
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== KONSULTASI ===== */
+        #konsultasi {
+            background: linear-gradient(135deg, #06731a, #0f5132);
+        }
+
+        .konsultasi-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .konsultasi-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .konsultasi-card i {
+            font-size: 50px;
+            color: #ffffff;
+        }
+
+        .konsultasi-card h5 {
+            font-weight: bold;
+        }
+
+        .konsultasi-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .background-dark {
+            color: rgb(41, 41, 41);
+        }
+
+        /* ===== ANIMASI TEXT ===== */
+        .animate-text {
+            animation: fadeSlideLeft 1.2s ease forwards;
+        }
+
+        .animate-text-delay {
+            opacity: 0;
+            animation: fadeSlideLeft 1.2s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeSlideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- bagian navbar -->
+    <section id="navbar">
+        <nav class="navbar navbar-expand-lg bg-success p-2 text-white">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="assets/img/logo.png" alt="definisicoffee.com" width="50" height="50"
+                        class="d-inline-block align-text-top">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Beranda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#keunggulan">Keunggulan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#produk">Produk</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#konsultasi">Konsultasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#konsultasi">Tentang Kami</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </section>
+
+    <!-- bagian jumbotron -->
+    <section id="jumbotron" class="background-jumbotron position-relative overflow-hidden">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-dark">
+                    <h1 class="display-3 fw-bold">DE COFFEE</h1>
+                    <p class="fw-light">
+                        kami menyediakan berbagai macam kopi berkualitas tinggi yang dipilih langsung dari petani kopi
+                        terbaik.
+                    </p>
+                    <button class="btn btn-outline-dark" onclick="alert('Berhasil Menggirimkan Permintaan')">Our Products</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- bagian keunggulan -->
+    <section id="keunggulan" class="container-fluid bg-dark text-light">
+        <div class="row text-center">
+            <div class="col-12 p-5">
+                <h2 class="display-4">Mengapa Kopi Kami?</h2>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <span class="fa-stack fa-2x">
+                    <i class="fas fa-circle fa-stack-2x bg-coklat"></i>
+                    <i class="fas fa-star fa-stack-1x text-dark"></i>
+                </span>
+                <h3 class="mt-4">Kopi Berkualitas</h3>
+                <p>Kopi kami dipilih langsung dari petani kopi terbaik untuk memastikan kualitas yang optimal.</p>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <span class="fa-stack fa-2x">
+                    <i class="fas fa-circle fa-stack-2x bg-coklat"></i>
+                    <i class="fas fa-tree fa-stack-1x text-dark"></i>
+                </span>
+                <h3 class="mt-4">Berasal Dari Perkebunan </h3>
+                <p>Kopi kami dipilih langsung dari petani kopi terbaik untuk memastikan kualitas yang optimal.</p>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <span class="fa-stack fa-2x">
+                    <i class="fas fa-circle fa-stack-2x bg-coklat"></i>
+                    <i class="fas fa-coffee fa-stack-1x text-dark"></i>
+                </span>
+                <h3 class="mt-4">Kopi Berkualitas</h3>
+                <p>Kopi kami dipilih langsung dari petani kopi terbaik untuk memastikan kualitas yang optimal.</p>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <span class="fa-stack fa-2x">
+                    <i class="fas fa-circle fa-stack-2x bg-coklat"></i>
+                    <i class="fas fa-dollar fa-stack-1x text-dark"></i>
+                </span>
+                <h3 class="mt-4">Kopi Berkualitas</h3>
+                <p>Kopi kami dipilih langsung dari petani kopi terbaik untuk memastikan kualitas yang optimal.</p>
+            </div>
+    </section>
+
+    <!-- bagian produk -->
+    <section id="produk" class="container">
+        <div class="row text-center">
+            <div class="col-12 p-3">
+                <h2 class="display-4">Daftar Produk</h2>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk1.png" alt="">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Machoffee House Blend</h5>
+                        <p class="card-text fw-light">Machoffee is a blend of Brazil Cerrado arabica and Temanggung fine
+                            robusta.
+                            This combination creates the sweetness of dark chocolate, roasted walnut, blackstrap
+                            molasses, and a smooth tiramisu finish. It is such a perfect representation of simple
+                            classic coffee, sweet and balanced. This coffee is the right choice if you do not want to
+                            bother choosing beans for black coffee, milk-based, or your flavored drink. Give it a try!.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk2.png" alt="" height="100">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Originutt Arabica Blend</h5>
+                        <p class="card-text fw-light"> This coffee will keep you safe because it's easy to make
+                            delicious
+                            coffee with this blend Our very first blend will bring you unforgettable coffee experience.
+                            We found out that in Indonesia, this kind of flavor is very hard to find while it's quite
+                            common abroad. Why? Because this coffee has super sweet nutty complexity with lingering
+                            Sweet Buttery Cookie and Lemon aftertaste so that this coffee is not intimidating
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk3.png" alt="">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">MILKWAY</h5>
+                        <p class="card-text fw-light">This coffee comes from Cerrado, Brazil. An area that is known for
+                            huge
+                            growing areas so it can provide large quantities of coffee. Mechanical harvesting and mass
+                            processing are the norm in Cerrado so they can produce highly consistent coffee throughout
+                            the year.
+                            This particular coffee has intense HAZELNUT and DARK CHOCOLATE in flavors, so it is the
+                            ideal coffee for people who love to have their coffee with milk.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk4.png " alt="">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Lychee Dukun Merapi</h5>
+                        <p class="card-text fw-light">You might wonder why this coffee is named Dukun Merapi. Do shamans
+                            produce it? Or is the farmer a family of shamans? Nope, none of that. Dukun is a district in
+                            Magelang, Central Java, so it's simply a designation of origin. This coffee comes from the
+                            western slope of the majestic Merapi Mountain, a relatively high altitude for Central Javan
+                            coffee.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk5.png" alt="">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Rwanda Red Caramel</h5>
+                        <p class="card-text fw-light">Rwanda, a fertile, mountainous, and small yet densely populated
+                            country, relies heavily on agriculture. Farms in the Nyamasheke region are typically small
+                            and family-run, with households tending to their coffee trees and harvesting the cherries
+                            themselves.
+                            Farmers transport their coffee cherries by foot or bicycle to the Gatare Washing Station.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="assets/img/produk6.png" alt="">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Gayo Apple Cider</h5>
+                        <p class="card-text fw-light">We could've been working with the processor, BBMC, for years to
+                            get this beautiful coffee. We've always admired their consistency, determination, and
+                            continuous improvement in post-harvest processing and fermentation. This results in coffee
+                            that's not only consistent but keeps getting better. If not carefully done, this kind of
+                            process can
+                        </p>
+                    </div>
+                    <div class="card-footer bg-dark">
+                        <a href="" class="btn btn-success"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- bagian konsultasi -->
+    <section id="konsultasi" class="container-fluid bg-success text-dark py-5">
+        <div class="container">
+            <div class="row text-center mb-4">
+                <div class="col-12">
+                    <h2 class="display-5 fw-bold text-white">Konsultasi & Hubungi Kami</h2>
+                    <p class="lead text-white">
+                        Butuh rekomendasi kopi atau ingin bertanya?
+                        Hubungi kami melalui media sosial di bawah ini
+                    </p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center text-center">
+                <!-- Instagram -->
+                <div class="col-md-3 col-6 mb-4">
+                    <a href="https://www.instagram.com/dyrenrren" target="_blank"
+                        class="text-decoration-none text-dark">
+                        <div class="konsultasi-card">
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mt-3">Instagram</h5>
+                            <p>@dyrenrren</p>
+                        </div>
+                    </a>
+                </div>
+
+
+                <!-- WhatsApp -->
+                <div class="col-md-3 col-6 mb-4">
+                    <a href="https://wa.me/6281134501208" target="_blank" class="text-decoration-none text-dark">
+                        <div class="konsultasi-card">
+                            <i class="fab fa-whatsapp"></i>
+                            <h5 class="mt-3">WhatsApp</h5>
+                            <p>+62 811-3450-1208</p>
+                        </div>
+                    </a>
+                </div>
+
+
+                <!-- Facebook -->
+                <div class="col-md-3 col-6 mb-4">
+                    <a href="https://www.facebook.com/USERNAME_KAMU" target="_blank"
+                        class="text-decoration-none text-dark">
+                        <div class="konsultasi-card">
+                            <i class="fab fa-facebook"></i>
+                            <h5 class="mt-3">Facebook</h5>
+                            <p>De Coffee Official</p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- bagian footer -->
+    <section id="footer">
+
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+</body>
+
+</html>
